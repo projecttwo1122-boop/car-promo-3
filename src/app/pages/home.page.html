@@ -1,0 +1,15 @@
+<app-intro-loader 
+  *ngIf="showIntro" 
+  (complete)="onIntroComplete()">
+</app-intro-loader>
+
+<div class="page-content" *ngIf="!showIntro">
+  <app-hero-section [heroImage]="heroImage"></app-hero-section>
+  <app-what-we-do></app-what-we-do>
+  <app-cars-showcase></app-cars-showcase>
+  <app-why-us></app-why-us>
+  <app-process></app-process>
+  <app-lead-form></app-lead-form>
+  <app-footer></app-footer>
+</div>
+

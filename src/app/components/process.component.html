@@ -1,0 +1,81 @@
+<section class="process-section">
+  <!-- Decorative Elements -->
+  <div class="section-deco">
+    <div class="deco-cross cross-1"></div>
+    <div class="deco-cross cross-2"></div>
+    <div class="deco-ring ring-1"></div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-label">Как это работает</span>
+      <h2 class="section-title">
+        Простой <span class="gradient-text">процесс</span>
+      </h2>
+      <p class="section-description">
+        От заявки до ключей — всего 3 шага
+      </p>
+    </div>
+
+    <!-- Steps Timeline -->
+    <div class="steps-container">
+      <!-- Connection Line -->
+      <div class="connection-line">
+        <div class="line-progress"></div>
+      </div>
+
+      <!-- Steps -->
+      <div class="steps-grid">
+        <div class="step-card" 
+             *ngFor="let step of steps; let i = index"
+             [style.animation-delay]="(i * 0.2) + 's'">
+          
+          <!-- Step Marker -->
+          <div class="step-marker">
+            <!-- Edit Icon -->
+            <svg *ngIf="step.iconType === 'edit'" class="marker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            <!-- Search Icon -->
+            <svg *ngIf="step.iconType === 'search'" class="marker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <!-- Check Icon -->
+            <svg *ngIf="step.iconType === 'check'" class="marker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span class="marker-number">{{ step.number }}</span>
+          </div>
+          
+          <!-- Step Content -->
+          <div class="step-content">
+            <div class="step-duration">{{ step.duration }}</div>
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-description">{{ step.description }}</p>
+          </div>
+          
+          <!-- Decorative Arrow (except last) -->
+          <div class="step-arrow" *ngIf="i < steps.length - 1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="process-cta">
+      <button class="cta-button" (click)="scrollToForm()">
+        <span class="btn-text">Начать сейчас</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

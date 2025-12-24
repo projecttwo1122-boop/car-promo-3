@@ -1,0 +1,32 @@
+<section class="why-us-section">
+  <div class="container">
+    <!-- Section Label -->
+    <span class="section-label">Почему мы</span>
+    
+    <!-- Manifesto -->
+    <div class="manifesto">
+      <div class="manifesto-item" 
+           *ngFor="let item of manifesto; let i = index"
+           [style.animation-delay]="(i * 0.15) + 's'">
+        <span class="item-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+        <h3 class="item-text">{{ item }}</h3>
+        <div class="item-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="effect-blob blob-1"></div>
+    <div class="effect-blob blob-2"></div>
+    <div class="wave-lines">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+        <path class="wave wave-1" d="M0,100 C300,150 600,50 900,100 C1050,130 1150,80 1200,100 L1200,200 L0,200 Z"/>
+        <path class="wave wave-2" d="M0,120 C200,80 400,160 600,100 C800,40 1000,140 1200,80 L1200,200 L0,200 Z"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+

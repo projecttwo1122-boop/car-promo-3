@@ -1,0 +1,71 @@
+<section class="what-we-do-section">
+  <div class="container">
+    <!-- Repeating Decorative Elements -->
+    <div class="section-deco">
+      <div class="deco-cross"></div>
+      <div class="deco-ring"></div>
+    </div>
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-label">Что мы делаем</span>
+      <h2 class="section-title">
+        Находим <span class="gradient-text">лучшее</span> для вас
+      </h2>
+      <p class="section-description">
+        Мы не просто продаём автомобили — мы обеспечиваем безопасную покупку 
+        с полной прозрачностью на каждом этапе
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features-grid">
+      <div class="feature-card" 
+           *ngFor="let feature of features; let i = index"
+           [class]="'gradient-' + feature.gradient"
+           [style.animation-delay]="(i * 0.15) + 's'">
+        
+        <!-- Card Glow Effect -->
+        <div class="card-glow"></div>
+        
+        <!-- Feature Number -->
+        <span class="feature-number">{{ feature.number }}</span>
+        
+        <!-- Icon -->
+        <div class="feature-icon">
+          <!-- Search Icon -->
+          <svg *ngIf="feature.iconType === 'search'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <!-- Shield Icon -->
+          <svg *ngIf="feature.iconType === 'shield'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <!-- Document Icon -->
+          <svg *ngIf="feature.iconType === 'document'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        
+        <!-- Content -->
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-description">{{ feature.description }}</p>
+        
+        <!-- Decorative Line -->
+        <div class="feature-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Decorations -->
+  <div class="bg-decorations">
+    <div class="decoration-circle circle-1"></div>
+    <div class="decoration-circle circle-2"></div>
+  </div>
+</section>

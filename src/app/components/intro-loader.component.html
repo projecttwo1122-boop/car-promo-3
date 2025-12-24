@@ -1,0 +1,36 @@
+<div class="intro-loader" [class.fade-out]="isExiting">
+  <!-- Morphing Blob Background -->
+  <div class="morph-blob blob-1"></div>
+  <div class="morph-blob blob-2"></div>
+  <div class="morph-blob blob-3"></div>
+  
+  <!-- Decorative Elements -->
+  <div class="loader-deco">
+    <div class="deco-cross cross-1"></div>
+    <div class="deco-cross cross-2"></div>
+    <div class="deco-ring ring-1"></div>
+    <div class="deco-ring ring-2"></div>
+  </div>
+  
+  <!-- Logo Container -->
+  <div class="logo-container">
+    <div class="logo-ring ring-outer"></div>
+    <div class="logo-ring ring-middle"></div>
+    <div class="logo-ring ring-inner"></div>
+    
+    <div class="logo-text">
+      <span class="letter" *ngFor="let letter of letters; let i = index"
+            [style.animation-delay]="i * 0.1 + 's'">
+        {{ letter }}
+      </span>
+    </div>
+  </div>
+  
+  <!-- Loading Bar -->
+  <div class="loading-bar">
+    <div class="loading-progress" [style.width]="progress + '%'"></div>
+  </div>
+  
+  <!-- Tagline -->
+  <p class="tagline" [class.visible]="progress > 50">Скорость · Стиль · Статус</p>
+</div>

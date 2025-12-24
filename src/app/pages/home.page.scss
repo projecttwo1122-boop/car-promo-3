@@ -1,0 +1,15 @@
+.page-content {
+  animation: pageReveal 0.8s ease forwards;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+
