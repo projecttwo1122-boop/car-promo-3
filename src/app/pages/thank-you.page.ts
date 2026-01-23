@@ -25,21 +25,9 @@ import { RouterLink } from '@angular/router';
         
         <div class="info-block">
           <p class="info-text">
-            Обычно мы отвечаем в течение <strong>15 минут</strong><br>
+            Обычно мы отвечаем в течение <strong>1 часа</strong><br>
             в рабочее время (с 9:00 до 21:00)
           </p>
-        </div>
-        
-        <div class="contacts">
-          <p class="contacts-title">Если у вас срочный вопрос:</p>
-          <a href="tel:+79999999999" class="contact-link phone">
-            <span class="material-icons-outlined">phone</span>
-            +7 (999) 999-99-99
-          </a>
-          <a href="https://t.me/yourtelegram" target="_blank" class="contact-link telegram">
-            <span class="material-icons-outlined">send</span>
-            Telegram
-          </a>
         </div>
         
         <a routerLink="/" class="back-button">
@@ -104,7 +92,7 @@ import { RouterLink } from '@angular/router';
       border: 1px solid rgba(0, 212, 255, 0.2);
       border-radius: 12px;
       padding: 20px;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
 
     .info-text {
@@ -115,42 +103,6 @@ import { RouterLink } from '@angular/router';
     }
 
     .info-text strong {
-      color: #00D4FF;
-    }
-
-    .contacts {
-      margin-bottom: 40px;
-    }
-
-    .contacts-title {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 14px;
-      margin: 0 0 16px 0;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      margin: 0 8px 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 8px;
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      transition: all 0.3s ease;
-    }
-
-    .contact-link:hover {
-      background: rgba(0, 212, 255, 0.1);
-      border-color: rgba(0, 212, 255, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .contact-link .material-icons-outlined {
-      font-size: 20px;
       color: #00D4FF;
     }
 
