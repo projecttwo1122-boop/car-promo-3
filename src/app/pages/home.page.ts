@@ -5,7 +5,7 @@ import { HeroSectionComponent } from '../components/hero-section.component';
 import { WhatWeDoComponent } from '../components/what-we-do.component';
 import { CarsShowcaseComponent } from '../components/cars-showcase.component';
 import { WhyUsComponent } from '../components/why-us.component';
-import { ProcessComponent } from '../components/process.component';
+import { FaqComponent } from '../components/faq.component';
 import { LeadFormComponent } from '../components/lead-form.component';
 import { FooterComponent } from '../components/footer.component';
 
@@ -19,7 +19,7 @@ import { FooterComponent } from '../components/footer.component';
     WhatWeDoComponent,
     CarsShowcaseComponent,
     WhyUsComponent,
-    ProcessComponent,
+    FaqComponent,
     LeadFormComponent,
     FooterComponent
   ],
@@ -28,7 +28,7 @@ import { FooterComponent } from '../components/footer.component';
 })
 export class HomePage {
   showIntro = true;
-  heroImage = '/hero-car.png';
+  heroImage = '';
 
   onIntroComplete() {
     this.showIntro = false;
