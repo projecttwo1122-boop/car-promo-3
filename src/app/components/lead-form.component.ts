@@ -1,7 +1,7 @@
 import { Component, inject, AfterViewInit, OnDestroy, PLATFORM_ID, Inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ApiService, LeadData } from '../services/api.service';
 
 declare global {
@@ -21,7 +21,7 @@ declare global {
 @Component({
   selector: 'app-lead-form',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './lead-form.component.html',
   styleUrls: ['./lead-form.component.scss']
 })
