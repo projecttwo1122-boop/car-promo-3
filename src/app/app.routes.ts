@@ -6,6 +6,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home.page').then(m => m.HomePage)
   },
   {
+    path: 'thank-you',
+    loadComponent: () => import('./pages/thank-you.page').then(m => m.ThankYouPage)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

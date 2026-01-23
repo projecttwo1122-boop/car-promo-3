@@ -31,6 +31,7 @@ export interface LeadData {
   budget?: string;
   comment?: string;
   carId?: number;
+  captchaToken?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -47,7 +48,11 @@ export class ApiService {
   }
 
   submitLead(data: LeadData): Observable<unknown> {
-    return this.http.post(`${this.API_URL}/lead`, data);
+    // Отправляем на публичный эндпоинт для создания лидов с сайта
+    return this.http.post(`${this.API_URL}/leads/public`, {
+      ...data,
+      projectSource: 'car-promo-3',
+    });
   }
 
   getImageUrl(image: CarImage | string, carId?: number): string {
@@ -98,6 +103,10 @@ export class ApiService {
     return `${this.API_URL}${normalizedPath}`;
   }
 }
+
+
+
+
 
 
 
