@@ -11,10 +11,4 @@ import { RouterLink } from '@angular/router';
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
-
-  socialLinks = [
-    { name: 'Telegram', iconType: 'telegram', url: '#' },
-    { name: 'WhatsApp', iconType: 'whatsapp', url: '#' },
-    { name: 'Instagram', iconType: 'instagram', url: '#' }
-  ];
 }
