@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-interface ProcessStep {
-  number: string;
+interface ServiceItem {
   icon: string;
   title: string;
   description: string;
@@ -16,30 +15,36 @@ interface ProcessStep {
   styleUrls: ['./cars-showcase.component.scss']
 })
 export class CarsShowcaseComponent {
-  processSteps: ProcessStep[] = [
+  services: ServiceItem[] = [
     {
-      number: '01',
-      icon: 'assignment',
-      title: 'Заявка',
-      description: 'Вы оставляете заявку с пожеланиями по автомобилю и бюджету'
+      icon: 'public',
+      title: 'Авто из Европы',
+      description: 'BMW, Mercedes, Audi напрямую с европейских аукционов без посредников'
     },
     {
-      number: '02',
-      icon: 'search',
-      title: 'Поиск',
-      description: 'Мы подбираем варианты и проверяем историю каждого авто'
+      icon: 'directions_boat',
+      title: 'Авто из Кореи',
+      description: 'Hyundai, Kia, Genesis — свежие автомобили с минимальным пробегом'
     },
     {
-      number: '03',
-      icon: 'build',
-      title: 'Диагностика',
-      description: 'Полная техническая проверка по 150+ пунктам'
+      icon: 'local_shipping',
+      title: 'Авто из Японии',
+      description: 'Toyota, Lexus, Honda — правый руль и классические JDM'
     },
     {
-      number: '04',
-      icon: 'verified',
-      title: 'Сделка',
-      description: 'Сопровождаем на всех этапах до передачи ключей'
+      icon: 'gavel',
+      title: 'Растаможка',
+      description: 'Полное оформление документов, СБКТС, ЭПТС под ключ'
+    },
+    {
+      icon: 'verified_user',
+      title: 'Проверка авто',
+      description: 'Независимая экспертиза перед покупкой в любой точке мира'
+    },
+    {
+      icon: 'support_agent',
+      title: 'Сопровождение',
+      description: 'Персональный менеджер на всех этапах — от выбора до регистрации'
     }
   ];
 

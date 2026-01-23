@@ -1,4 +1,4 @@
-<section class="cars-showcase-section">
+<section class="services-section">
   <!-- Decorative Elements -->
   <div class="section-deco">
     <div class="deco-cross cross-1"></div>
@@ -8,36 +8,33 @@
   <div class="container">
     <!-- Section Header -->
     <div class="section-header">
-      <span class="section-label">Процесс работы</span>
+      <span class="section-label">Услуги</span>
       <h2 class="section-title">
-        Как мы <span class="gradient-text">работаем</span>
+        Что мы <span class="gradient-text">предлагаем</span>
       </h2>
       <p class="section-description">
-        4 простых шага к вашему идеальному автомобилю
+        Полный спектр услуг по подбору и доставке автомобилей
       </p>
     </div>
 
-    <!-- Process Steps Grid -->
-    <div class="process-grid">
-      <div class="process-card" 
-           *ngFor="let step of processSteps; let i = index"
+    <!-- Services Grid -->
+    <div class="services-grid">
+      <div class="service-card" 
+           *ngFor="let service of services; let i = index"
            [attr.data-index]="i">
-        <div class="card-border"></div>
-        <div class="process-number">{{ step.number }}</div>
-        <div class="process-icon">
-          <span class="material-icons-outlined">{{ step.icon }}</span>
+        <div class="service-icon">
+          <span class="material-icons-outlined">{{ service.icon }}</span>
         </div>
-        <h3 class="process-title">{{ step.title }}</h3>
-        <p class="process-description">{{ step.description }}</p>
+        <h3 class="service-title">{{ service.title }}</h3>
+        <p class="service-description">{{ service.description }}</p>
       </div>
     </div>
 
     <!-- CTA -->
-    <div class="process-cta">
+    <div class="services-cta">
       <button class="cta-button" (click)="scrollToForm()">
-        Оставить заявку
+        Узнать стоимость
       </button>
-      <p class="cta-note">Бесплатная консультация по подбору</p>
     </div>
   </div>
 </section>

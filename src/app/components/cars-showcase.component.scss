@@ -1,4 +1,4 @@
-.cars-showcase-section {
+.services-section {
   position: relative;
   padding: var(--space-4xl) 0;
   overflow: hidden;
@@ -88,20 +88,21 @@
   color: var(--text-muted);
 }
 
-/* Process Steps Grid */
-.process-grid {
+/* Services Grid */
+.services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--space-lg);
 }
 
-.process-card {
+.service-card {
   position: relative;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
   padding: var(--space-xl);
   text-align: center;
@@ -111,76 +112,49 @@
   
   @for $i from 0 through 10 {
     &[data-index="#{$i}"] {
-      animation-delay: #{$i * 0.15}s;
+      animation-delay: #{$i * 0.1}s;
     }
   }
   
   &:hover {
     transform: translateY(-8px);
+    border-color: rgba(0, 212, 255, 0.3);
     
-    .card-border {
-      opacity: 1;
-    }
-    
-    .process-icon {
+    .service-icon {
       background: rgba(0, 212, 255, 0.15);
-      border-color: var(--neon-cyan);
+      transform: scale(1.1);
     }
   }
 }
 
-/* Animated Gradient Border */
-.card-border {
-  position: absolute;
-  inset: -1px;
-  background: var(--gradient-primary);
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: var(--transition-base);
-}
-
-.process-number {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  color: var(--neon-cyan);
-  background: var(--bg-primary);
-  padding: 4px 14px;
-  letter-spacing: 0.1em;
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  border-radius: var(--radius-sm);
-}
-
-.process-icon {
-  width: 72px;
-  height: 72px;
-  margin: var(--space-md) auto var(--space-lg);
+.service-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-lg);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: 50%;
-  background: rgba(0, 212, 255, 0.05);
+  border-radius: var(--radius-lg);
+  background: rgba(0, 212, 255, 0.08);
   transition: var(--transition-base);
   
   .material-icons-outlined {
-    font-size: 32px;
-    color: var(--neon-cyan);
+    font-size: 28px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }
 
-.process-title {
+.service-title {
   font-size: var(--font-size-lg);
   font-weight: 600;
   margin: 0 0 var(--space-sm);
   color: var(--text-primary);
 }
 
-.process-description {
+.service-description {
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
   line-height: 1.6;
@@ -188,7 +162,7 @@
 }
 
 /* CTA Section */
-.process-cta {
+.services-cta {
   text-align: center;
   margin-top: var(--space-3xl);
   padding: 0 var(--space-lg);
@@ -209,12 +183,6 @@
   }
 }
 
-.cta-note {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-  margin: var(--space-md) 0 0;
-}
-
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
@@ -222,62 +190,44 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .process-grid {
+  .services-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-xl);
   }
 }
 
 @media (max-width: 768px) {
-  .cars-showcase-section {
+  .services-section {
     padding: var(--space-3xl) 0;
   }
   
-  .process-grid {
+  .services-grid {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
   
-  .process-card {
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    grid-template-rows: auto auto;
-    gap: 0 var(--space-lg);
+  .service-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-lg);
     text-align: left;
     padding: var(--space-lg);
   }
   
-  .process-number {
-    position: static;
-    transform: none;
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: center;
-    margin-bottom: var(--space-sm);
-  }
-  
-  .process-icon {
-    grid-column: 1;
-    grid-row: 2;
+  .service-icon {
+    flex-shrink: 0;
     margin: 0;
     width: 56px;
     height: 56px;
     
     .material-icons-outlined {
-      font-size: 28px;
+      font-size: 24px;
     }
   }
   
-  .process-title {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-  }
-  
-  .process-description {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
+  .service-content {
+    flex: 1;
   }
   
   .cta-button {
