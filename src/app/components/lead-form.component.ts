@@ -31,7 +31,7 @@ export class LeadFormComponent implements AfterViewInit, OnDestroy {
   private isBrowser: boolean;
 
   // Яндекс SmartCaptcha ключ
-  private readonly CAPTCHA_SITEKEY = 'ysc1_kDLNC83JySJPBuBQcY1vGnC8Fi0tWpLtfLPXq8IW111e9f8f';
+  private readonly CAPTCHA_SITEKEY = 'ysc1_qzPoYS4I12dX992wijhlkL3BnslhrvGS1LAGrRjk4e285445';
   
   private captchaWidgetId: number | null = null;
   captchaToken: string = '';
