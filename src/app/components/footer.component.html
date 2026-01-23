@@ -17,14 +17,6 @@
         </p>
       </div>
 
-      <!-- Contact -->
-      <div class="footer-contact">
-        <h4 class="footer-title">Контакты</h4>
-        <a href="tel:+78001234567" class="contact-phone">8 (800) 123-45-67</a>
-        <p class="contact-address">Москва, ул. Примерная, д. 1</p>
-        <p class="contact-hours">Пн-Вс: 9:00 — 21:00</p>
-      </div>
-
       <!-- Social -->
       <div class="footer-social">
         <h4 class="footer-title">Мы в соцсетях</h4>
@@ -56,9 +48,8 @@
         © {{ currentYear }} Velocity. Все права защищены.
       </p>
       <div class="legal-links">
-        <a *ngFor="let link of legalLinks" [href]="link.url" class="legal-link">
-          {{ link.name }}
-        </a>
+        <a routerLink="/privacy" class="legal-link">Политика конфиденциальности</a>
+        <a routerLink="/terms" class="legal-link">Пользовательское соглашение</a>
       </div>
     </div>
   </div>

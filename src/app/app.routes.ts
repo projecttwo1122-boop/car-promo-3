@@ -10,6 +10,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/thank-you.page').then(m => m.ThankYouPage)
   },
   {
+    path: 'privacy',
+    loadComponent: () => import('./pages/privacy.page').then(m => m.PrivacyPage)
+  },
+  {
+    path: 'terms',
+    loadComponent: () => import('./pages/terms.page').then(m => m.TermsPage)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
