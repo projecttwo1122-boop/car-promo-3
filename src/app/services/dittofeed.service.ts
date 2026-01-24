@@ -1,7 +1,7 @@
 import { Injectable, PLATFORM_ID, Inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { environment } from '../../environments/environment';
-import { DittofeedSdk } from '@dittofeed/sdk-web';
+import { DittofeedSdk, BaseTrackData, TrackData } from '@dittofeed/sdk-web';
 
 @Injectable({ providedIn: 'root' })
 export class DittofeedService {
@@ -70,16 +70,20 @@ export class DittofeedService {
     }
 
     try {
-      const trackData: Record<string, any> = {
-        event: event,
-        properties: properties || {},
-      };
-
       if (userId) {
-        trackData.userId = userId;
+        const trackData: TrackData = {
+          userId: userId,
+          event: event,
+          properties: properties || {},
+        };
+        DittofeedSdk.track(trackData);
+      } else {
+        const trackData: BaseTrackData = {
+          event: event,
+          properties: properties || {},
+        };
+        DittofeedSdk.track(trackData);
       }
-
-      DittofeedSdk.track(trackData);
     } catch (error) {
       console.error('Dittofeed track error:', error);
     }

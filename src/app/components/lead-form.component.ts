@@ -116,8 +116,9 @@ export class LeadFormComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  onFieldChange(fieldName: string, value: string) {
-    if (!this.formStarted && value.length > 0) {
+  onFieldChange(fieldName: string, value?: string) {
+    const normalizedValue = value ?? '';
+    if (!this.formStarted && normalizedValue.length > 0) {
       this.formStarted = true;
       this.dittofeedService.track('form_started', {
         source: 'car-promo-3',
