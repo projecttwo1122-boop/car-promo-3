@@ -68,6 +68,8 @@
               [(ngModel)]="formData.name"
               name="name"
               placeholder="Как к вам обращаться?"
+              (focus)="onFieldFocus('name')"
+              (input)="onFieldChange('name', formData.name)"
               required>
           </div>
 
@@ -81,6 +83,8 @@
               [(ngModel)]="formData.phone"
               name="phone"
               placeholder="+7 (___) ___-__-__"
+              (focus)="onFieldFocus('phone')"
+              (input)="onFieldChange('phone', formData.phone)"
               required>
           </div>
 
@@ -95,7 +99,8 @@
                   type="radio" 
                   name="messenger"
                   [value]="msg.value"
-                  [(ngModel)]="formData.messenger">
+                  [(ngModel)]="formData.messenger"
+                  (change)="onFieldChange('messenger', formData.messenger)">
                 <svg *ngIf="msg.iconType === 'telegram'" class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 5L2 12.5l7 1M21 5l-2.5 15L9 13.5M21 5L9 13.5m0 0V19l3.5-3.5"/>
                 </svg>
@@ -121,7 +126,8 @@
                   type="radio" 
                   name="budget"
                   [value]="budget.value"
-                  [(ngModel)]="formData.budget">
+                  [(ngModel)]="formData.budget"
+                  (change)="onFieldChange('budget', formData.budget)">
                 <span class="option-text">{{ budget.label }}</span>
               </label>
             </div>
@@ -136,6 +142,8 @@
               [(ngModel)]="formData.comment"
               name="comment"
               placeholder="Расскажите о желаемом автомобиле..."
+              (focus)="onFieldFocus('comment')"
+              (input)="onFieldChange('comment', formData.comment)"
               rows="3"></textarea>
           </div>
 

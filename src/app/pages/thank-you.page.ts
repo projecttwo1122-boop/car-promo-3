@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { DittofeedService } from '../services/dittofeed.service';
 
 @Component({
   selector: 'app-thank-you',
@@ -141,4 +142,13 @@ import { RouterLink } from '@angular/router';
     }
   `]
 })
-export class ThankYouPage {}
+export class ThankYouPage implements OnInit {
+  private dittofeedService = inject(DittofeedService);
+
+  ngOnInit(): void {
+    this.dittofeedService.track('thank_you_page_viewed', {
+      source: 'car-promo-3',
+      page: 'thank-you'
+    });
+  }
+}

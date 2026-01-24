@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DittofeedService } from '../services/dittofeed.service';
 
 interface ServiceItem {
   icon: string;
@@ -15,6 +16,8 @@ interface ServiceItem {
   styleUrls: ['./cars-showcase.component.scss']
 })
 export class CarsShowcaseComponent {
+  private dittofeedService = inject(DittofeedService);
+
   services: ServiceItem[] = [
     {
       icon: 'public',
@@ -49,6 +52,12 @@ export class CarsShowcaseComponent {
   ];
 
   scrollToForm() {
+    this.dittofeedService.track('cta_button_clicked', {
+      buttonName: 'Подобрать автомобиль',
+      location: 'services_section',
+      action: 'scroll_to_form'
+    });
+
     const form = document.getElementById('lead-form');
     if (form) {
       form.scrollIntoView({ behavior: 'smooth' });
